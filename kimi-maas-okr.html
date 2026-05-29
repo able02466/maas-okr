@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaaS OKR</title>
+<style>
+/* ── Font ── */
+@font-face{font-family:'SF Pro Display';src:local('-apple-system'),local('BlinkMacSystemFont'),local('Segoe UI');font-weight:300 700;}
+@font-face{font-family:'SF Pro Text';src:local('-apple-system'),local('BlinkMacSystemFont'),local('Segoe UI');font-weight:300 500;}
+
+/* ── Reset & Base ── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+:root{
+  --white:#ffffff;
+  --bg:#f5f5f7;
+  --surface:rgba(255,255,255,0.78);
+  --surface2:rgba(255,255,255,0.55);
+  --border:rgba(0,0,0,0.06);
+  --border-hover:rgba(0,0,0,0.12);
+  --text:#1d1d1f;
+  --text2:#424245;
+  --text3:#6e6e73;
+  --text4:#aeaeb2;
+  --blue:#0071e3;
+  --blue-soft:rgba(0,113,227,0.08);
+  --blue-glow:rgba(0,113,227,0.18);
+  --green:#30d158;
+  --green-soft:rgba(48,209,88,0.08);
+  --amber:#ff9f0a;
+  --amber-soft:rgba(255,159,10,0.08);
+  --red:#ff3b30;
+  --red-soft:rgba(255,59,48,0.08);
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.04),0 1px 3px rgba(0,0,0,0.03);
+  --shadow:0 4px 20px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.1),0 4px 12px rgba(0,0,0,0.04);
+  --radius:20px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+  --blur:blur(24px) saturate(180%);
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --transition-bounce:all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+html{font-size:14px;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;min-height:100vh;padding:0 0 100px;overflow-x:hidden;}
+
+/* ── BG mesh ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 800px 600px at 0% 0%,rgba(0,113,227,0.035) 0%,transparent 70%),
+    radial-gradient(ellipse 700px 500px at 100% 100%,rgba(48,209,88,0.025) 0%,transparent 70%),
+    radial-gradient(ellipse 500px 400px at 60% 10%,rgba(255,159,10,0.025) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* ── Layout ── */
+.page{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+/* ── HEADER ── */
+.header{
+  padding:48px 0 32px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:32px;
+  animation:fadeSlideDown 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.header-brand{display:flex;flex-direction:column;gap:8px;flex:1;}
+.header-tag{
+  font-size:11px;font-weight:600;letter-spacing:2.5px;
+  color:var(--blue);text-transform:uppercase;
+  animation:fadeIn 0.8s 0.1s both;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.header-title{
+  font-size:32px;font-weight:700;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  line-height:1.15;outline:none;
+  border-radius:var(--radius-xs);padding:3px 6px;margin:-3px -6px;
+  transition:var(--transition);cursor:text;
+  letter-spacing:-0.015em;
+}
+.header-title:focus{background:rgba(0,113,227,0.06);box-shadow:0 0 0 3px rgba(0,113,227,0.15);}
+.header-title:hover{background:rgba(0,0,0,0.02);}
+.header-sub{
+  font-size:14px;color:var(--text3);outline:none;padding:3px 6px;margin:-3px -6px;
+  border-radius:var(--radius-xs);transition:var(--transition);cursor:text;
+  font-weight:400;
+}
+.header-sub:focus{background:rgba(0,113,227,0.06);box-shadow:0 0 0 3px rgba(0,113,227,0.15);}
+.header-sub:hover{background:rgba(0,0,0,0.02);}
+
+/* ── STAT PILLS ── */
+.stat-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;animation:fadeSlideDown 0.6s 0.15s both;}
+.stat-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:99px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-sm);transition:var(--transition-bounce);
+  cursor:default;
+}
+.stat-pill:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shadow);border-color:var(--border-hover);}
+.stat-dot{width:8px;height:8px;border-radius:50%;transition:transform 0.3s;}
+.stat-pill:hover .stat-dot{transform:scale(1.3);}
+.stat-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;}
+.stat-lbl{font-size:12px;color:var(--text3);font-weight:500;}
+
+/* ── OVERALL PROGRESS (FUSED) ── */
+.overall{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px 32px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-sm);margin-bottom:36px;
+  animation:fadeSlideUp 0.6s 0.2s both;
+  transition:var(--transition);
+}
+.overall:hover{box-shadow:var(--shadow);border-color:var(--border-hover);}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.overall-header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:16px;
+}
+.overall-label{
+  font-size:13px;font-weight:600;letter-spacing:.8px;
+  color:var(--text3);text-transform:uppercase;
+}
+.overall-pct{
+  font-size:36px;font-weight:700;line-height:1;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+  font-variant-numeric:tabular-nums;
+  transition:color 0.4s ease;
+  letter-spacing:-0.02em;
+}
+
+.overall-track{
+  height:14px;background:rgba(0,0,0,0.05);
+  border-radius:99px;overflow:hidden;position:relative;
+}
+.overall-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),#34aadc,#30d158);
+  transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+  box-shadow:0 2px 12px rgba(0,113,227,0.25);
+}
+/* shimmer on fill */
+.overall-fill::after{
+  content:'';position:absolute;top:0;left:-60%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);
+  animation:shimmer 2.5s infinite;
+  border-radius:99px;
+}
+@keyframes shimmer{
+  0%{left:-60%;}
+  100%{left:140%;}
+}
+/* trailing glow */
+.overall-fill::before{
+  content:'';position:absolute;right:-2px;top:-2px;bottom:-2px;width:24px;
+  background:radial-gradient(circle,rgba(255,255,255,0.9) 0%,transparent 70%);
+  border-radius:50%;opacity:0.8;
+}
+
+/* ── SECTION ── */
+.section{margin-bottom:36px;animation:fadeSlideUp 0.5s ease both;}
+.section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;padding:0 4px;
+}
+.section-badge{
+  font-size:10px;font-weight:700;letter-spacing:1.8px;
+  padding:4px 10px;border-radius:99px;text-transform:uppercase;
+  background:var(--blue-soft);color:var(--blue);
+  white-space:nowrap;flex-shrink:0;
+  transition:var(--transition);
+}
+.section-name{
+  font-size:18px;font-weight:600;color:var(--text);
+  outline:none;padding:3px 6px;margin:-3px -6px;
+  border-radius:var(--radius-xs);transition:var(--transition);
+  min-width:20px;cursor:text;letter-spacing:-0.01em;
+}
+.section-name:focus{background:rgba(0,113,227,0.06);box-shadow:0 0 0 3px rgba(0,113,227,0.15);}
+.section-name:hover{background:rgba(0,0,0,0.02);}
+.section-mini{display:flex;align-items:center;gap:8px;margin-left:6px;}
+.mini-track{width:72px;height:4px;background:rgba(0,0,0,0.06);border-radius:99px;overflow:hidden;}
+.mini-fill{height:100%;background:linear-gradient(90deg,var(--blue),#34aadc);border-radius:99px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+.mini-pct{font-size:12px;font-weight:600;color:var(--text3);font-variant-numeric:tabular-nums;min-width:36px;transition:var(--transition);}
+.section-spacer{flex:1;}
+.add-kr-btn{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--blue);
+  padding:6px 14px;border-radius:99px;border:1.5px dashed rgba(0,113,227,0.3);
+  background:transparent;cursor:pointer;
+  transition:var(--transition);white-space:nowrap;
+}
+.add-kr-btn:hover{background:var(--blue-soft);border-color:var(--blue);transform:translateY(-1px);}
+.del-section-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;border:none;
+  background:transparent;cursor:pointer;color:var(--text4);
+  font-size:14px;transition:var(--transition);flex-shrink:0;
+}
+.del-section-btn:hover{background:var(--red-soft);color:var(--red);transform:rotate(90deg) scale(1.1);}
+
+/* ── KR GRID ── */
+.kr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;}
+
+/* ── KR CARD ── */
+.kr-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 20px 16px;
+  position:relative;overflow:hidden;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition-bounce);
+  animation:cardIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  cursor:default;
+}
+@keyframes cardIn{from{opacity:0;transform:scale(0.94) translateY(12px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.kr-card:hover{box-shadow:var(--shadow);transform:translateY(-3px) scale(1.01);border-color:var(--border-hover);}
+.kr-card:active{transform:translateY(-1px) scale(0.995);}
+
+/* accent line */
+.kr-card::before{
+  content:'';position:absolute;top:16px;left:0;
+  width:4px;height:32px;border-radius:0 4px 4px 0;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.kr-card[data-status="done"]::before{background:var(--green);height:100%;top:0;border-radius:0;}
+.kr-card[data-status="progress"]::before{background:var(--blue);}
+.kr-card[data-status="dev"]::before{background:var(--amber);}
+.kr-card[data-status="risk"]::before{background:var(--red);}
+
+/* done overlay */
+.kr-card[data-status="done"]{background:rgba(248,255,251,0.85);}
+
+/* shimmer on hover */
+.kr-card::after{
+  content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:left 0.6s;pointer-events:none;
+}
+.kr-card:hover::after{left:200%;}
+
+.kr-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.kr-num{
+  font-size:11px;font-weight:700;color:var(--text4);
+  margin-top:3px;flex-shrink:0;letter-spacing:.5px;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+  transition:var(--transition);
+}
+.kr-body{flex:1;}
+.kr-title{
+  font-size:14px;font-weight:500;line-height:1.6;
+  color:var(--text);outline:none;
+  border-radius:var(--radius-xs);padding:2px 4px;margin:-2px -4px;
+  transition:var(--transition);word-break:break-word;cursor:text;
+}
+.kr-title:focus{background:rgba(0,113,227,0.06);box-shadow:0 0 0 2px rgba(0,113,227,0.15);}
+.kr-title:hover{background:rgba(0,0,0,0.02);}
+.kr-card[data-status="done"] .kr-title{color:var(--text3);text-decoration:line-through;text-decoration-color:rgba(0,0,0,0.15);text-decoration-thickness:1px;}
+
+/* card actions */
+.kr-actions{
+  display:flex;gap:5px;margin-left:4px;flex-shrink:0;
+  opacity:0;transition:opacity 0.25s,transform 0.25s;
+  transform:translateX(4px);
+}
+.kr-card:hover .kr-actions{opacity:1;transform:translateX(0);}
+.icon-btn{
+  width:28px;height:28px;border-radius:8px;border:none;
+  background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--text4);transition:var(--transition);
+}
+.icon-btn:hover.edit{background:var(--blue-soft);color:var(--blue);transform:scale(1.15);}
+.icon-btn:hover.del{background:var(--red-soft);color:var(--red);transform:scale(1.15) rotate(90deg);}
+
+/* status pill select */
+.status-select{
+  appearance:none;-webkit-appearance:none;
+  font-size:11px;font-weight:600;
+  padding:5px 12px;border-radius:99px;border:none;
+  cursor:pointer;outline:none;transition:var(--transition);
+  font-family:inherit;
+}
+.status-select option{background:#fff;color:#1d1d1f;}
+.status-select[data-status="done"]{background:var(--green-soft);color:#1a8a38;}
+.status-select[data-status="progress"]{background:var(--blue-soft);color:var(--blue);}
+.status-select[data-status="dev"]{background:var(--amber-soft);color:#b36200;}
+.status-select[data-status="risk"]{background:var(--red-soft);color:var(--red);}
+
+/* meta tags */
+.kr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;}
+.tag{
+  font-size:11px;padding:3px 10px;border-radius:99px;
+  background:rgba(0,0,0,0.04);color:var(--text3);
+  border:1px solid var(--border);transition:var(--transition);
+  cursor:default;
+}
+.tag:hover{background:rgba(0,0,0,0.08);transform:translateY(-1px);}
+.tag.cyan{background:rgba(0,180,210,0.08);color:#007aad;border-color:rgba(0,180,210,0.2);}
+.tag.purple{background:rgba(120,65,220,0.08);color:#6e40c0;border-color:rgba(120,65,220,0.2);}
+.tag.green{background:var(--green-soft);color:#1a8a38;border-color:rgba(48,209,88,0.2);}
+
+/* progress row */
+.kr-progress{margin-top:6px;}
+.kr-prog-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.kr-prog-label{font-size:11px;color:var(--text4);flex:1;font-weight:500;}
+.pct-controls{display:flex;align-items:center;gap:8px;}
+.pct-input{
+  width:48px;font-size:13px;font-weight:600;
+  background:rgba(0,0,0,0.04);border:1px solid var(--border);
+  border-radius:var(--radius-xs);color:var(--text2);
+  padding:3px 6px;text-align:center;outline:none;font-variant-numeric:tabular-nums;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+  transition:var(--transition);
+}
+.pct-input:focus{border-color:rgba(0,113,227,0.4);background:#fff;box-shadow:0 0 0 3px rgba(0,113,227,0.1);}
+.pct-sign{font-size:11px;color:var(--text4);font-weight:500;}
+.pct-slider{
+  -webkit-appearance:none;appearance:none;
+  width:100px;height:5px;border-radius:99px;outline:none;cursor:pointer;
+  background:rgba(0,0,0,0.08);transition:var(--transition);
+}
+.pct-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;
+  border-radius:50%;border:2.5px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.pct-slider::-webkit-slider-thumb:hover{transform:scale(1.25);box-shadow:0 2px 10px rgba(0,0,0,0.25);}
+.pct-slider[data-status="done"]::-webkit-slider-thumb{background:var(--green);}
+.pct-slider[data-status="progress"]::-webkit-slider-thumb{background:var(--blue);}
+.pct-slider[data-status="dev"]::-webkit-slider-thumb{background:var(--amber);}
+.pct-slider[data-status="risk"]::-webkit-slider-thumb{background:var(--red);}
+.kr-bar-track{height:5px;background:rgba(0,0,0,0.06);border-radius:99px;overflow:hidden;position:relative;}
+.kr-bar-fill{height:100%;border-radius:99px;transition:width 0.5s cubic-bezier(0.34,1.2,0.64,1),background 0.3s;position:relative;}
+.kr-bar-fill::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:16px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35));border-radius:0 99px 99px 0;
+}
+
+/* note box */
+.note-box{
+  grid-column:1/-1;background:rgba(255,59,48,0.04);
+  border:1px solid rgba(255,59,48,0.12);border-radius:var(--radius-sm);
+  padding:16px 18px;transition:var(--transition);
+}
+.note-box:hover{border-color:rgba(255,59,48,0.2);box-shadow:var(--shadow-sm);}
+.note-title{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.note-item{font-size:12px;color:var(--text3);line-height:1.9;padding-left:16px;position:relative;}
+.note-item::before{content:'•';position:absolute;left:4px;color:var(--red);font-weight:700;}
+
+/* ── ADD SECTION ── */
+.add-section-wrap{display:flex;justify-content:center;margin:12px 0 40px;animation:fadeSlideUp 0.5s 0.4s both;}
+.add-section-btn{
+  display:flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--text3);
+  padding:12px 28px;border-radius:99px;
+  border:1.5px dashed rgba(0,0,0,0.14);
+  background:transparent;cursor:pointer;
+  transition:var(--transition-bounce);
+  backdrop-filter:var(--blur);
+}
+.add-section-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue);transform:translateY(-2px) scale(1.02);box-shadow:var(--shadow-sm);}
+
+/* ── MODAL ── */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-backdrop.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--white);border-radius:24px;
+  padding:32px;width:440px;max-width:92vw;
+  box-shadow:var(--shadow-lg);
+  transform:scale(0.92) translateY(16px);
+  transition:transform 0.35s cubic-bezier(0.34,1.3,0.64,1);
+}
+.modal-backdrop.open .modal{transform:scale(1) translateY(0);}
+.modal h3{font-size:18px;font-weight:700;color:var(--text);margin-bottom:22px;letter-spacing:-0.01em;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;}
+.field input,.field textarea,.field select{
+  width:100%;font-size:14px;padding:10px 14px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:#f9f9f9;color:var(--text);outline:none;font-family:inherit;
+  transition:var(--transition);resize:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:rgba(0,113,227,0.5);background:#fff;
+  box-shadow:0 0 0 4px rgba(0,113,227,0.1);
+}
+.field textarea{line-height:1.5;}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;}
+.btn{
+  font-size:14px;font-weight:600;padding:9px 20px;
+  border-radius:99px;border:none;cursor:pointer;transition:var(--transition);
+  font-family:inherit;
+}
+.btn-ghost{background:rgba(0,0,0,0.06);color:var(--text2);}
+.btn-ghost:hover{background:rgba(0,0,0,0.1);transform:scale(1.02);}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:#005cc4;transform:scale(1.03);box-shadow:0 4px 12px rgba(0,113,227,0.25);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-danger:hover{background:#d4261b;transform:scale(1.03);box-shadow:0 4px 12px rgba(255,59,48,0.25);}
+
+/* ── DELETE CONFIRM ── */
+.del-backdrop{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.del-backdrop.open{opacity:1;pointer-events:all;}
+.del-box{
+  background:#fff;border-radius:20px;padding:28px 30px;width:360px;max-width:92vw;
+  box-shadow:var(--shadow-lg);text-align:center;
+  transform:scale(0.9);transition:transform 0.3s cubic-bezier(0.34,1.4,0.64,1);
+}
+.del-backdrop.open .del-box{transform:scale(1);}
+.del-icon{font-size:40px;margin-bottom:12px;animation:shake 0.5s cubic-bezier(0.36,0.07,0.19,0.97) both;}
+@keyframes shake{10%,90%{transform:translate3d(-1px,0,0);}20%,80%{transform:translate3d(2px,0,0);}30%,50%,70%{transform:translate3d(-3px,0,0);}40%,60%{transform:translate3d(3px,0,0);}}
+.del-box h4{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.del-box p{font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5;}
+.del-actions{display:flex;gap:10px;justify-content:center;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(24px);
+  background:rgba(29,29,31,0.92);color:#fff;
+  font-size:14px;font-weight:500;padding:12px 24px;border-radius:99px;
+  z-index:300;opacity:0;transition:all 0.4s cubic-bezier(0.34,1.4,0.64,1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.2);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── PULSE ── */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(0.85);}}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:48px 24px;
+  color:var(--text4);font-size:14px;
+}
+.empty-state-icon{font-size:32px;margin-bottom:12px;opacity:0.6;}
+
+/* ── SAVE INDICATOR ── */
+.save-indicator{
+  position:fixed;top:20px;right:24px;z-index:50;
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:500;color:var(--text3);
+  background:var(--surface);border:1px solid var(--border);
+  padding:6px 14px;border-radius:99px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-sm);opacity:0;transition:opacity 0.3s;
+  pointer-events:none;
+}
+.save-indicator.show{opacity:1;}
+.save-indicator svg{width:14px;height:14px;}
+
+/* ── RESPONSIVE ── */
+@media (max-width:768px){
+  .header{flex-direction:column;gap:20px;}
+  .stat-row{width:100%;}
+  .kr-grid{grid-template-columns:1fr;}
+  .overall-header{align-items:center;}
+  .overall-pct{font-size:28px;}
+  .section-head{flex-wrap:wrap;gap:8px;}
+  .section-mini{width:100%;margin-left:0;margin-top:4px;}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-tag">OKR · Weekly Review</div>
+    <div class="header-title" contenteditable="true" spellcheck="false" id="main-title">MaaS 平台 OKR 看板</div>
+    <div class="header-sub" contenteditable="true" spellcheck="false" id="main-sub">四大目标 · 10 项关键结果 · 点击任意文字可编辑</div>
+  </div>
+  <div class="stat-row" id="stat-row">
+    <div class="stat-pill"><div class="stat-dot" style="background:var(--green)"></div><span class="stat-val" id="cnt-done" style="color:var(--green)">0</span><span class="stat-lbl">已完成</span></div>
+    <div class="stat-pill"><div class="stat-dot" style="background:var(--blue)"></div><span class="stat-val" id="cnt-progress" style="color:var(--blue)">0</span><span class="stat-lbl">进行中</span></div>
+    <div class="stat-pill"><div class="stat-dot" style="background:var(--amber)"></div><span class="stat-val" id="cnt-dev" style="color:var(--amber)">0</span><span class="stat-lbl">开发中</span></div>
+    <div class="stat-pill"><div class="stat-dot" style="background:var(--red);animation:pulse 1.5s infinite"></div><span class="stat-val" id="cnt-risk" style="color:var(--red)">0</span><span class="stat-lbl">风险</span></div>
+  </div>
+</div>
+
+<!-- OVERALL -->
+<div class="overall">
+  <div class="overall-header">
+    <span class="overall-label">整体进度</span>
+    <span class="overall-pct" id="overall-pct">0%</span>
+  </div>
+  <div class="overall-track">
+    <div class="overall-fill" id="overall-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- SECTIONS -->
+<div id="sections-root"></div>
+
+<!-- ADD SECTION -->
+<div class="add-section-wrap">
+  <button class="add-section-btn" onclick="openAddSection()">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg>
+    新建目标 (Objective)
+  </button>
+</div>
+
+</div><!-- /page -->
+
+<!-- Save Indicator -->
+<div class="save-indicator" id="save-indicator">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span>已自动保存</span>
+</div>
+
+<!-- MODAL: add/edit KR -->
+<div class="modal-backdrop" id="kr-modal">
+  <div class="modal">
+    <h3 id="modal-title">新建 KR</h3>
+    <div class="field">
+      <label>KR 描述</label>
+      <textarea id="modal-text" rows="3" placeholder="描述这项关键结果..."></textarea>
+    </div>
+    <div class="field">
+      <label>状态</label>
+      <select id="modal-status">
+        <option value="done">✓ 已完成</option>
+        <option value="progress" selected>● 正常进行中</option>
+        <option value="dev">◐ 开发中</option>
+        <option value="risk">⚠ 风险</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>完成度 (%)</label>
+      <input type="number" id="modal-pct" min="0" max="100" value="0" placeholder="0–100">
+    </div>
+    <div class="field">
+      <label>备注标签 (逗号分隔，可选)</label>
+      <input type="text" id="modal-tags" placeholder="如：4月30日提测, 吴孟5">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('kr-modal')">取消</button>
+      <button class="btn btn-primary" onclick="saveKR()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: add section -->
+<div class="modal-backdrop" id="sec-modal">
+  <div class="modal">
+    <h3>新建目标 (Objective)</h3>
+    <div class="field">
+      <label>目标名称</label>
+      <input type="text" id="sec-modal-name" placeholder="如：产品体验">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('sec-modal')">取消</button>
+      <button class="btn btn-primary" onclick="saveSection()">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="del-backdrop" id="del-modal">
+  <div class="del-box">
+    <div class="del-icon">🗑</div>
+    <h4 id="del-title">确认删除</h4>
+    <p id="del-desc">此操作不可撤销。</p>
+    <div class="del-actions">
+      <button class="btn btn-ghost" onclick="closeModal('del-modal')">取消</button>
+      <button class="btn btn-danger" id="del-confirm-btn">删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─────────────────────────────────────
+   STORAGE
+───────────────────────────────────── */
+const STORAGE_KEY = 'maas_okr_data_v2';
+const DEFAULT_DATA = [
+  {
+    id:'obj1', name:'稳定性',
+    krs:[
+      {id:'o1k1',text:'服务可靠性：平台整体 SLA 达到 99.98%，重大故障时长不超过 30 分钟；重点项目核心模型服务首字时延 P75 ≤3s',status:'progress',pct:60,tags:[]},
+      {id:'o1k2',text:'流量治理：完善异常行为识别能力，形成自动化治理机制并投入运行',status:'risk',pct:20,tags:[]},
+      {id:'o1k3',text:'安全合规：完善用户旅程全流程合规体系',status:'progress',pct:45,tags:[]},
+    ]
+  },
+  {
+    id:'obj2', name:'重点功能',
+    krs:[
+      {id:'o2k1',text:'生产/体验池能力：实现生产系统与体验场景隔离，VIP 流量抢占策略，核心用户模型请求成功率 ≥99%',status:'done',pct:100,tags:['xx月xx日提测','已发布']},
+      {id:'o2k2',text:'模型推理加速：聚焦主流满血模型，真实混合用户场景下支持更多并发，提升吞吐，期望效率提升 ≥20%',status:'dev',pct:35,tags:[]},
+      {id:'o2k3',text:'Agent 协同框架：实现 Agent 协同框架上架，上线 HikLink',status:'dev',pct:50,tags:['4月30日提测']},
+      {id:'o2k4',text:'数据工程：实现文本微调数据在线清洗（10 种清洗策略），数据处理效率提升 10%',status:'done',pct:100,tags:['xx月xx日提测','吴孟5 · 陈格非 · gulirui','已发布']},
+    ]
+  },
+  {
+    id:'obj3', name:'产品运营',
+    krs:[
+      {id:'o3k1',text:'文档中心优化：文档融合使用场景，知识更易获取、更完整，建设典型实践库',status:'progress',pct:40,tags:[]},
+      {id:'o3k2',text:'MCP 扩展：完成与 IT-MCP 市场打通',status:'progress',pct:50,tags:[]},
+      {id:'o3k3',text:'知识沉淀：内部组织 2 场高质量技术分享（意图识别·Claude code 解析·质量管理部线下分享）',status:'done',pct:100,tags:['意图识别（邱敏）✓','Claude code 解析 ✓','质量管理部分享 ✓']},
+    ]
+  },
+  {
+    id:'obj4', name:'组织效能',
+    krs:[
+      {id:'o4k1',text:'任务达成率：产品规划、产品运营、技术优化及平台运维任务季度完成率 ≥95%',status:'progress',pct:70,tags:[]},
+      {id:'o4k2',text:'过程质量：缺陷逃逸率 4%，生产缺陷总数 <25个，P0 级故障 =0',status:'progress',pct:65,tags:['当前 P0 故障 = 0 ✓']},
+    ]
+  }
+];
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.sections && parsed.title !== undefined) return parsed;
+    }
+  } catch(e) { console.warn('Load failed', e); }
+  return { title: 'MaaS 平台 OKR 看板', sub: '四大目标 · 10 项关键结果 · 点击任意文字可编辑', sections: JSON.parse(JSON.stringify(DEFAULT_DATA)) };
+}
+
+function saveData() {
+  const payload = {
+    title: document.getElementById('main-title').textContent.trim(),
+    sub: document.getElementById('main-sub').textContent.trim(),
+    sections: sections
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    showSaveIndicator();
+  } catch(e) { console.warn('Save failed', e); }
+}
+
+let saveIndicatorTimer;
+function showSaveIndicator() {
+  const el = document.getElementById('save-indicator');
+  el.classList.add('show');
+  clearTimeout(saveIndicatorTimer);
+  saveIndicatorTimer = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+/* ─────────────────────────────────────
+   DATA
+───────────────────────────────────── */
+let data = loadData();
+let sections = data.sections;
+document.getElementById('main-title').textContent = data.title;
+document.getElementById('main-sub').textContent = data.sub;
+
+let editingKR = null;
+let deleteCallback = null;
+let idCounter = Date.now();
+const newId = () => 'id' + (idCounter++);
+
+/* ─────────────────────────────────────
+   RENDER
+───────────────────────────────────── */
+function render() {
+  const root = document.getElementById('sections-root');
+  root.innerHTML = '';
+  sections.forEach((sec, si) => {
+    const secEl = document.createElement('div');
+    secEl.className = 'section';
+    secEl.style.animationDelay = (si * 0.08) + 's';
+    secEl.innerHTML = renderSection(sec, si);
+    root.appendChild(secEl);
+  });
+  requestAnimationFrame(() => {
+    updateAllBars();
+    updateStats();
+  });
+  bindAllEdits();
+}
+
+function renderSection(sec, si) {
+  const objNum = String(si + 1).padStart(2,'0');
+  const krsHtml = sec.krs.length 
+    ? sec.krs.map((kr, ki) => renderKR(sec.id, kr, ki)).join('')
+    : `<div class="empty-state"><div class="empty-state-icon">📋</div>暂无关键结果，点击右上角「＋ 新建 KR」添加</div>`;
+  return `
+  <div class="section-head">
+    <span class="section-badge">OBJ ${objNum}</span>
+    <span class="section-name" contenteditable="true" spellcheck="false" data-sec="${sec.id}">${escapeHtml(sec.name)}</span>
+    <div class="section-mini">
+      <div class="mini-track"><div class="mini-fill" id="mini-${sec.id}" style="width:0%"></div></div>
+      <span class="mini-pct" id="minipct-${sec.id}">0%</span>
+    </div>
+    <div class="section-spacer"></div>
+    <button class="add-kr-btn" onclick="openAddKR('${sec.id}')">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>
+      新建 KR
+    </button>
+    <button class="del-section-btn" title="删除目标" onclick="confirmDelSection('${sec.id}')">✕</button>
+  </div>
+  <div class="kr-grid" id="grid-${sec.id}">
+    ${krsHtml}
+    ${sec.id==='obj4' ? `<div class="note-box"><div class="note-title">⚠ P0 级故障定义</div><div class="note-item">1. 服务大规模中断，影响绝大多数或所有用户</div><div class="note-item">2. 核心功能完全不可用（模型、智能体、工作流 API 调用），用户完全无法使用核心功能</div></div>` : ''}
+  </div>`;
+}
+
+const STATUS_LABEL = {done:'✓ 已完成', progress:'● 进行中', dev:'◐ 开发中', risk:'⚠ 风险'};
+
+function renderKR(secId, kr, ki) {
+  const tagsHtml = kr.tags.length ? `<div class="kr-tags">${kr.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+  const opts = ['done','progress','dev','risk'].map(s =>
+    `<option value="${s}"${s===kr.status?' selected':''}>${STATUS_LABEL[s]}</option>`
+  ).join('');
+  return `
+  <div class="kr-card" data-kr="${kr.id}" data-sec="${secId}" data-status="${kr.status}">
+    <div class="kr-head">
+      <span class="kr-num">KR${ki+1}</span>
+      <div class="kr-body">
+        <div class="kr-title" contenteditable="true" spellcheck="false" data-kr="${kr.id}">${escapeHtml(kr.text)}</div>
+        ${tagsHtml}
+      </div>
+      <div class="kr-actions">
+        <button class="icon-btn edit" title="编辑" onclick="openEditKR('${secId}','${kr.id}')">✎</button>
+        <button class="icon-btn del" title="删除" onclick="confirmDelKR('${secId}','${kr.id}')">✕</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <select class="status-select" data-status="${kr.status}" data-kr="${kr.id}" onchange="onStatusChange(this)">${opts}</select>
+    </div>
+    <div class="kr-progress">
+      <div class="kr-prog-row">
+        <span class="kr-prog-label">完成度</span>
+        <div class="pct-controls">
+          <input type="range" class="pct-slider" data-status="${kr.status}" data-kr="${kr.id}" min="0" max="100" value="${kr.pct}" oninput="onSlider(this)">
+          <input type="number" class="pct-input" data-kr="${kr.id}" min="0" max="100" value="${kr.pct}" oninput="onNumInput(this)">
+          <span class="pct-sign">%</span>
+        </div>
+      </div>
+      <div class="kr-bar-track"><div class="kr-bar-fill" id="bar-${kr.id}" style="width:${kr.pct}%;background:${statusColor(kr.status)}"></div></div>
+    </div>
+  </div>`;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/* ─────────────────────────────────────
+   COLORS
+───────────────────────────────────── */
+const statusColor = s => ({'done':'var(--green)','progress':'var(--blue)','dev':'var(--amber)','risk':'var(--red)'}[s]||'var(--blue)');
+
+/* ─────────────────────────────────────
+   BIND ALL EDITS
+───────────────────────────────────── */
+function bindAllEdits() {
+  document.querySelectorAll('.section-name[data-sec]').forEach(el => {
+    el.addEventListener('blur', () => {
+      const sec = sections.find(s => s.id === el.dataset.sec);
+      if (sec) { sec.name = el.textContent.trim() || sec.name; saveData(); }
+    });
+    el.addEventListener('keydown', e => { if (e.key==='Enter') { e.preventDefault(); el.blur(); } });
+  });
+
+  document.querySelectorAll('.kr-title[data-kr]').forEach(el => {
+    el.addEventListener('blur', () => {
+      const kr = findKR(el.dataset.kr);
+      if (kr) { kr.text = el.textContent.trim() || kr.text; saveData(); }
+    });
+    el.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); el.blur(); } });
+  });
+
+  const mainTitle = document.getElementById('main-title');
+  const mainSub = document.getElementById('main-sub');
+  [mainTitle, mainSub].forEach(el => {
+    el.addEventListener('blur', saveData);
+    el.addEventListener('keydown', e => { if (e.key==='Enter') { e.preventDefault(); el.blur(); } });
+  });
+}
+
+/* ─────────────────────────────────────
+   FIND HELPERS
+───────────────────────────────────── */
+function findKR(krId) {
+  for (const sec of sections) {
+    const kr = sec.krs.find(k => k.id === krId);
+    if (kr) return kr;
+  }
+}
+function findSec(secId) { return sections.find(s => s.id === secId); }
+
+/* ─────────────────────────────────────
+   UPDATES
+───────────────────────────────────── */
+function updateAllBars() {
+  sections.forEach(sec => {
+    sec.krs.forEach(kr => {
+      const bar = document.getElementById('bar-' + kr.id);
+      if (bar) { bar.style.width = kr.pct + '%'; bar.style.background = statusColor(kr.status); }
+    });
+    updateObjMini(sec.id);
+  });
+}
+
+function updateObjMini(secId) {
+  const sec = findSec(secId);
+  if (!sec || !sec.krs.length) {
+    const fill = document.getElementById('mini-' + secId);
+    const pct  = document.getElementById('minipct-' + secId);
+    if (fill) fill.style.width = '0%';
+    if (pct)  pct.textContent = '0%';
+    return;
+  }
+  const avg = Math.round(sec.krs.reduce((s,k) => s + k.pct, 0) / sec.krs.length);
+  const fill = document.getElementById('mini-' + secId);
+  const pct  = document.getElementById('minipct-' + secId);
+  if (fill) fill.style.width = avg + '%';
+  if (pct)  pct.textContent = avg + '%';
+}
+
+function updateStats() {
+  const allKRs = sections.flatMap(s => s.krs);
+  if (!allKRs.length) {
+    document.getElementById('overall-fill').style.width = '0%';
+    document.getElementById('overall-pct').textContent = '0%';
+    ['done','progress','dev','risk'].forEach(s => { document.getElementById('cnt-'+s).textContent = 0; });
+    return;
+  }
+  const avg = Math.round(allKRs.reduce((s,k) => s + k.pct, 0) / allKRs.length);
+  const fillEl = document.getElementById('overall-fill');
+  const pctEl = document.getElementById('overall-pct');
+  
+  fillEl.style.width = avg + '%';
+  pctEl.textContent = avg + '%';
+  
+  // Color shift based on progress
+  if (avg >= 80) pctEl.style.color = 'var(--green)';
+  else if (avg >= 50) pctEl.style.color = '#34aadc';
+  else pctEl.style.color = 'var(--blue)';
+  
+  const counts = {done:0,progress:0,dev:0,risk:0};
+  allKRs.forEach(k => counts[k.status]++);
+  Object.keys(counts).forEach(s => { document.getElementById('cnt-'+s).textContent = counts[s]; });
+}
+
+/* ─────────────────────────────────────
+   SLIDER / INPUT HANDLERS
+───────────────────────────────────── */
+function onSlider(el) {
+  const kr = findKR(el.dataset.kr); if (!kr) return;
+  const v = parseInt(el.value);
+  kr.pct = v;
+  const numInput = document.querySelector(`.pct-input[data-kr="${kr.id}"]`);
+  if (numInput) numInput.value = v;
+  const bar = document.getElementById('bar-' + kr.id);
+  if (bar) { bar.style.width = v + '%'; bar.style.background = statusColor(kr.status); }
+  const secId = getSecIdForKR(kr.id);
+  updateObjMini(secId);
+  updateStats();
+  saveData();
+}
+
+function onNumInput(el) {
+  const kr = findKR(el.dataset.kr); if (!kr) return;
+  let v = parseInt(el.value);
+  if (isNaN(v)) return;
+  v = Math.min(100, Math.max(0, v));
+  el.value = v; kr.pct = v;
+  const slider = document.querySelector(`.pct-slider[data-kr="${kr.id}"]`);
+  if (slider) slider.value = v;
+  if (v === 100 && kr.status !== 'done') { kr.status = 'done'; refreshKRStatus(kr); }
+  else if (v < 100 && kr.status === 'done') { kr.status = 'progress'; refreshKRStatus(kr); }
+  const bar = document.getElementById('bar-' + kr.id);
+  if (bar) { bar.style.width = v + '%'; bar.style.background = statusColor(kr.status); }
+  updateObjMini(getSecIdForKR(kr.id));
+  updateStats();
+  saveData();
+}
+
+function onStatusChange(el) {
+  const kr = findKR(el.dataset.kr); if (!kr) return;
+  kr.status = el.value;
+  if (kr.status === 'done') { kr.pct = 100; }
+  refreshKRStatus(kr);
+  updateStats();
+  saveData();
+}
+
+function refreshKRStatus(kr) {
+  const card = document.querySelector(`.kr-card[data-kr="${kr.id}"]`);
+  if (!card) return;
+  card.dataset.status = kr.status;
+  const sel = card.querySelector('.status-select');
+  if (sel) { sel.value = kr.status; sel.dataset.status = kr.status; }
+  const slider = card.querySelector('.pct-slider');
+  if (slider) { slider.value = kr.pct; slider.dataset.status = kr.status; }
+  const numInput = card.querySelector('.pct-input');
+  if (numInput) numInput.value = kr.pct;
+  const bar = document.getElementById('bar-' + kr.id);
+  if (bar) { bar.style.width = kr.pct + '%'; bar.style.background = statusColor(kr.status); }
+  const title = card.querySelector('.kr-title');
+  if (title) title.style.textDecoration = kr.status === 'done' ? 'line-through' : 'none';
+  updateObjMini(getSecIdForKR(kr.id));
+}
+
+function getSecIdForKR(krId) {
+  const sec = sections.find(s => s.krs.some(k => k.id === krId));
+  return sec ? sec.id : null;
+}
+
+/* ─────────────────────────────────────
+   MODAL: KR ADD / EDIT
+───────────────────────────────────── */
+function openAddKR(secId) {
+  editingKR = {secId, krId: null};
+  document.getElementById('modal-title').textContent = '新建 KR';
+  document.getElementById('modal-text').value = '';
+  document.getElementById('modal-status').value = 'progress';
+  document.getElementById('modal-pct').value = 0;
+  document.getElementById('modal-tags').value = '';
+  openModal('kr-modal');
+  setTimeout(() => document.getElementById('modal-text').focus(), 100);
+}
+
+function openEditKR(secId, krId) {
+  editingKR = {secId, krId};
+  const kr = findKR(krId); if (!kr) return;
+  document.getElementById('modal-title').textContent = '编辑 KR';
+  document.getElementById('modal-text').value = kr.text;
+  document.getElementById('modal-status').value = kr.status;
+  document.getElementById('modal-pct').value = kr.pct;
+  document.getElementById('modal-tags').value = kr.tags.join(', ');
+  openModal('kr-modal');
+  setTimeout(() => document.getElementById('modal-text').focus(), 100);
+}
+
+function saveKR() {
+  const text   = document.getElementById('modal-text').value.trim();
+  const status = document.getElementById('modal-status').value;
+  const pct    = Math.min(100, Math.max(0, parseInt(document.getElementById('modal-pct').value) || 0));
+  const tags   = document.getElementById('modal-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if (!text) { showToast('请填写 KR 描述'); return; }
+
+  if (editingKR.krId) {
+    const kr = findKR(editingKR.krId);
+    if (kr) { kr.text = text; kr.status = status; kr.pct = pct; kr.tags = tags; }
+  } else {
+    const sec = findSec(editingKR.secId);
+    if (sec) sec.krs.push({id: newId(), text, status, pct, tags});
+  }
+  closeModal('kr-modal');
+  render();
+  saveData();
+  showToast(editingKR.krId ? 'KR 已更新 ✓' : 'KR 已创建 ✓');
+}
+
+/* ─────────────────────────────────────
+   MODAL: SECTION ADD
+───────────────────────────────────── */
+function openAddSection() {
+  document.getElementById('sec-modal-name').value = '';
+  openModal('sec-modal');
+  setTimeout(() => document.getElementById('sec-modal-name').focus(), 100);
+}
+
+function saveSection() {
+  const name = document.getElementById('sec-modal-name').value.trim();
+  if (!name) { showToast('请填写目标名称'); return; }
+  sections.push({id: newId(), name, krs: []});
+  closeModal('sec-modal');
+  render();
+  saveData();
+  showToast('目标已创建 ✓');
+}
+
+/* ─────────────────────────────────────
+   DELETE
+───────────────────────────────────── */
+function confirmDelKR(secId, krId) {
+  const kr = findKR(krId); if (!kr) return;
+  document.getElementById('del-title').textContent = '删除 KR';
+  document.getElementById('del-desc').textContent = `「${kr.text.slice(0,40)}${kr.text.length>40?'…':''}」将被永久删除。`;
+  deleteCallback = () => {
+    const sec = findSec(secId);
+    if (sec) sec.krs = sec.krs.filter(k => k.id !== krId);
+    closeModal('del-modal'); render(); updateStats(); saveData(); showToast('已删除');
+  };
+  openModal('del-modal');
+}
+
+function confirmDelSection(secId) {
+  const sec = findSec(secId); if (!sec) return;
+  document.getElementById('del-title').textContent = '删除目标';
+  document.getElementById('del-desc').textContent = `「${sec.name}」及其所有 ${sec.krs.length} 个 KR 将被永久删除。`;
+  deleteCallback = () => {
+    sections = sections.filter(s => s.id !== secId);
+    closeModal('del-modal'); render(); updateStats(); saveData(); showToast('目标已删除');
+  };
+  openModal('del-modal');
+}
+
+document.getElementById('del-confirm-btn').addEventListener('click', () => {
+  if (deleteCallback) { deleteCallback(); deleteCallback = null; }
+});
+
+/* ─────────────────────────────────────
+   MODAL HELPERS
+───────────────────────────────────── */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-backdrop,.del-backdrop').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['kr-modal','sec-modal','del-modal'].forEach(closeModal);
+  }
+});
+
+/* ─────────────────────────────────────
+   TOAST
+───────────────────────────────────── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ─────────────────────────────────────
+   INIT
+───────────────────────────────────── */
+render();
+</script>
+</body>
+</html>
